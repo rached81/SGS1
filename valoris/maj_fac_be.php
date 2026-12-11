@@ -1,0 +1,319 @@
+<?php
+include("../connect.php");
+require("../menu1.php");
+require("../verif1.php");
+require("../timer.php");
+
+$exeacc=date("Y");
+$dateacc =date("d/m/Y");
+$dateacc1 =date("Ymd");
+$exebc=date("Y");
+
+$exebe=$_REQUEST['exebe'];
+$code=$_REQUEST['code'];
+
+$reqbee="select * from beetre where becod=".$code." and beexe=".$exebe;
+$curbee= odbc_exec($cnx,$reqbee);
+$becod=odbc_result($curbee,1);
+$beexe=odbc_result($curbee,2);
+$bccod=odbc_result($curbee,3);
+$bcexe=odbc_result($curbee,4);
+$beetat=odbc_result($curbee,5);
+$bedate=substr(odbc_result($curbee,6),6,2).'/'.substr(odbc_result($curbee,6),4,2).'/'.substr(odbc_result($curbee,6),0,4);
+$bedaterec=substr(odbc_result($curbee,7),6,2).'/'.substr(odbc_result($curbee,7),4,2).'/'.substr(odbc_result($curbee,7),0,4);
+$typachat=odbc_result($curbee,8);
+$fass=odbc_result($curbee,9);
+$ftr=odbc_result($curbee,10);
+$fdou=odbc_result($curbee,11);
+$flta=odbc_result($curbee,12);
+$transit=odbc_result($curbee,13);
+$fdivers=odbc_result($curbee,14);
+$totfrais=odbc_result($curbee,15);
+$nbfol=odbc_result($curbee,16);
+$numbl=odbc_result($curbee,17);
+$datebl=odbc_result($curbee,18);
+$numfact=odbc_result($curbee,19);
+$datefact=substr(odbc_result($curbee,20),6,2).'/'.substr(odbc_result($curbee,20),4,2).'/'.substr(odbc_result($curbee,20),0,4);
+$opecod=odbc_result($curbee,21);
+$opeexe=odbc_result($curbee,22);
+$mag=odbc_result($curbee,23);
+$joucod=odbc_result($curbee,24);
+$jouexe=odbc_result($curbee,25);
+
+// le bon de commande
+$reqbc="select * from bcetre where bccod=".$bccod." and bcexe=".$bcexe;
+$curbc=odbc_exec($cnx,$reqbc);
+$frscod= odbc_result($curbc,9);
+
+if(isset($_POST['Valider']))
+{
+	$numfact=trim($_POST['numfact']);
+	$datefact=$_POST['datefact'];
+	$datefact1=substr($datefact,6,4).substr($datefact,3,2).substr($datefact,0,2);
+
+$req_n_fac ="update BEETRE set BEDATFACT='".$datefact1."', BENFACT='".$numfact."' where becod=".$code." and beexe=".$exebe ;
+$res_n_fac= odbc_exec($cnx,$req_n_fac);
+?>
+<script language="JavaScript" type="text/JavaScript">
+window.location = 'ges_val_etr.php';
+</script>
+<?php } ?>
+<head>
+<title>MAJ N°Fac BE Etranger</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- -----  la feuille de style  ------ -->
+<link href="../css/mm_style.css" rel="stylesheet" type="text/css">
+
+<script language="JavaScript" type="text/JavaScript">
+function JSAnnuler() { 
+window.location = 'nouv_be.php';
+}
+
+function JSRetour() { 
+window.location='ges_val_etr.php';
+}
+</script>
+</head>
+
+
+<body background="../images/sigle.gif">
+<form name="frm" action="" method="post">
+<table align="center" width="100%">
+	<tr><td> <div align="center" class="Titre_bleu">Maj N&deg; Facture  d'une entr&eacute;e Etrang&egrave;re</div></td></tr>
+</table>
+<br>
+<table width="90%" align="center"><tr><td width="100%">
+<fieldset><legend>Bon de commande :</legend>
+<table width="100%">	
+<tr>
+	<td width="22%"><span class="Libelle"> Num BC: </span></td>
+	<td width="20%"><?php echo $bccod;?></td>
+	<td width="5%"></td>
+	<td width="20%"><span class="Libelle">Exercice BC :</span> </td>
+	<td width="26%"><?php echo $bcexe;?></td>
+</tr>
+</table>
+</fieldset></td></tr></table>
+<br>
+<table width="90%" align="center"><tr><td width="100%">
+<fieldset><legend>Bon d'entr&eacute;e :</legend>
+<table width="100%">
+<tr>
+<td width="20%" align="left"><span class="Libelle"> Num&eacute;ro BE :</span></td>
+<td width="13%" align="left"><?php echo $becod;?></td>
+<td width="2%">&nbsp;</td>
+<td width="13%" align="left"><span class="Libelle"> Exercice:</span></td>
+<td width="18%" align="left"><?php echo $beexe;?></td>
+<td width="13%" align="left"><span class="Libelle">Date de r&eacute;ception  :</span></td>
+<td width="21%" align="left"><input type="text" name="d" disabled="disabled" value="<?php echo $bedaterec;?>" size="9"/></td>
+</tr>
+<tr>
+<td align="left"><span class="Libelle">Date de cr&eacute;ation: </span></td>
+<td align="left"><input type="text" name="datbe" value="<?php echo $bedate;?>"  size="10" disabled="disabled"/></td>
+<td>&nbsp;</td>
+<td align="left"><span class="Libelle">Journal :</span></td>
+<td align="left"><select name="jou" disabled="disabled"/>
+<option value="<?php echo $codj;?>" selected="selected"><?php echo $joucod;?> </option>
+</select></td>
+<td align="left"><span class="Libelle"> Fournisseur: </span></td>
+<td align="left"><select name="frs" disabled="disabled">
+	<?php $reqfrs1="select frsnom from frs where frscod =".$frscod;
+	//echo $reqfrs1;
+	$curfrs1= odbc_exec($cnx,$reqfrs1);
+	$nomfr= substr(trim(odbc_result($curfrs1,1)),0,20);
+	echo '<option value="'.$frscod.'" select="selected">'.$frscod.' - '.$nomfr.'</option>';
+?>
+</select></td>
+<input type="hidden" name="frscod" value="<?php echo frscod;?>"/>
+</tr>
+	  <tr>
+	    <td align="left"><span class="Libelle"> Num&eacute;ro Facture:</span></td>
+	    <td align="left"><input type="text" name="numfact" value="<?php echo $numfact;?>" size="10" maxlength="10"/></td>
+	    <td>&nbsp;</td>
+	    <td align="left"><span class="Libelle">Date  Facture:</span></td>
+	    <td align="left"><input type="text" name="datefact" value="<?php echo $datefact;?>" size="10"/> <a href="#" onClick=" window.open('../calandre/pop.php?frm=frm&ch=datefact','calendrier','width=350,height=160,scrollbars=0').focus();"><img src="../images/petit_calendrier.gif" alt=" " border="0"/></a></td>
+	    <td align="left"><span class="Libelle">Magasin: </span></td>
+	    <td align="left"><select name="mag" disabled="disabled">
+            <option value="<?php echo $mag;?>" selected="selected"><?php echo $mag;?></option>
+		    </select></td>
+	    </tr>
+	  <tr>
+	    <td align="left"><span class="Libelle">Devise:</span></td>
+	    <td align="left"><input name="dev" type="text" value="<?php echo $dev;?>" size="8" disabled="disabled"/></td>
+	    <td>&nbsp;</td>
+	    <td align="left"><span class="Libelle">Cours:</span></td>
+	    <td align="left"><input name="cours" type="text" value="<?php echo $cours;?>" size="8" disabled="disabled"/></td>
+	    <td align="left"><span class="Libelle">Date cours:</span></td>
+	    <td align="left"><input name="datecour" type="text" value="<?php echo $datecours;?>" size="8" disabled="disabled"/></td>
+	  </tr>
+	  <tr>
+	    <td align="left"><span class="Libelle">Transport:</span></td>
+	    <td align="left"><input name="transp" type="text" value="<?php echo $ftr;?>" size="8" disabled="disabled"/></td>
+	    <td>&nbsp;</td>
+	    <td align="left"><span class="Libelle">Frait divers:</span></td>
+	    <td align="left"><input name="divers" type="text" value="<?php echo $fdivers;?>" size="8" disabled="disabled"/></td>
+	    <td align="left"><span class="Libelle">Total frais :</span></td>
+	    <td align="left"><input name="totfrais" type="text" value="<?php echo $totfrais;?>" size="8" disabled="disabled"/></td>
+	    </tr>
+	</table>
+	</fieldset></td></tr></table></td></td>
+	<tr><td width="100%" align="center">
+	<table width="95%"><tr><td width="100%">
+	<fieldset>
+	<legend>D&eacute;tail B.E: </legend>
+	
+    <table width="100%" border="1" cellpadding="0" cellspacing="0">
+<tr align="center">
+<td width="3%" rowspan="2"><span class="Libelle"> N&deg;</span></td>
+<td width="3%" rowspan="2"><span class="Libelle"> N&deg; DApp</span></td>
+<td width="3%" rowspan="2"><span class="Libelle"> Exe DApp</span></td>
+<td width="6%" rowspan="2"><span class="Libelle">Code</span></td>
+<td width="14%" rowspan="2"><span class="Libelle">R&eacute;f&eacute;rence</span></td>
+<td width="25%" rowspan="2"><span class="Libelle">D&eacute;singation</span></td>
+<td width="5%" rowspan="2"><span class="Libelle">U.D</span></td>
+<td width="5%" rowspan="2"><span class="Libelle">Qte comm </span></td>
+<td width="5%" rowspan="2"><span class="Libelle">Qte r&eacute;&ccedil;ue </span></td>
+<td width="5%" rowspan="2"><span class="Libelle">Qte anomalie </span></td>
+<td width="5%" rowspan="2"><span class="Libelle">Type anomalie </span></td>
+<td width="20%" colspan="2"><span class="Libelle">Prix Unitaires</span></td>
+</tr>
+<tr align="center">
+  <td><span class="Libelle">En Devise</span></td>
+  <td><span class="Libelle">En TND</span></td>
+</tr>
+
+<?php $const=array();
+$reqart='select * from beetrd where beexe = '.$beexe.' and becod='.$becod.' order by beseq';
+$curart= odbc_exec($cnx,$reqart );
+$nart=0;
+while (odbc_fetch_row($curart))
+{
+	$codart=odbc_result($curart,4);
+	$seqart=odbc_result($curart,3);
+	$qterec=odbc_result($curart,5);
+	$qteanom=odbc_result($curart,6);
+	$typanom=odbc_result($curart,7);
+	$puht=odbc_result($curart,10);
+	//$tva=odbc_result($curart,8);
+	//$remise=odbc_result($curart,10);
+	//$dl=odbc_result($curart,9);
+	//$refart=odbc_result($curart,9);
+	// les info du BC ::
+	$reqartbc='select * from bcetrd where bcexe = '.$bcexe.' and bccod='.$bccod.' and artcod='.$codart;
+	$curartbc= odbc_exec($cnx,$reqartbc);
+	$udart=odbc_result($curartbc,6);
+	$puhtdevise=odbc_result($curartbc,7);
+	/*$tva=odbc_result($curartbc,8);
+	$remise=odbc_result($curartbc,10);*/
+	$dl=odbc_result($curartbc,9);
+	$qteart=odbc_result($curartbc,5);
+//
+	$nart=$nart+1; 
+	$reqlib="select * from art where artcod =".$codart;
+	$curlib= odbc_exec($cnx,$reqlib );
+	$row_Recordsetlib = odbc_fetch_row($curlib);
+	if ( $row_Recordsetlib != null ) 
+	{
+		$artlib = substr(trim(odbc_result($curlib,24)),0,25);
+	}
+	$requd="select * from udist where udcod =".$udart;
+	$curud= odbc_exec($cnx,$requd );
+	$row_Recordsetud = odbc_fetch_row($curud);
+	if ( $row_Recordsetud != null ) 
+	{
+		$ud = odbc_result($curud,2);
+		$tail = odbc_result($curud,4);
+	}
+	// constructeur  /  fabriquant
+	//Constructeur
+	$ct=1;
+	$reqconst="select const.constcod, const.constnom, refart.ref from const, refart where consttyp='v' and const.constcod= refart.constcod and refart.artcod=".$codart." and refart.etatcod=1";
+	
+	$curconst= odbc_exec($cnx,$reqconst );
+	$row_Recordsetconst = odbc_fetch_row($curconst);
+	if ( $row_Recordsetconst != null ) 
+	{
+		$const[$ct][1] = odbc_result($curconst,2);
+		$const[$ct][2] = odbc_result($curconst,3);
+		$ct=$ct+1;
+		//$tail = odbc_result($curud,4);
+	}
+	//Fabriquant
+	$reqconst1="select const.constcod, const.constnom, refart.ref from const, refart where consttyp='p' and const.constcod= refart.constcod and refart.artcod=".$codart." and refart.etatcod=1";
+	//
+	$curconst1= odbc_exec($cnx,$reqconst1);
+	
+	while(odbc_fetch_row($curconst1))     
+	{
+		$const[$ct][1] =odbc_result($curconst1,2);
+		$const[$ct][2] =odbc_result($curconst1,3);
+		$ct++;
+		//echo $const[$ct][1];
+	}
+	$nbct=$ct-1;
+	//echo 'cc'.$nbct;
+	
+	// la selection des DAPP par article :
+	$reqdap1='select dpcod, dpexe from bcetre where bcexe = '.$bcexe.' and bccod='.$bccod;
+	$curdap1= odbc_exec($cnx,$reqdap1 );
+	$dpcod= odbc_result($curdap1,1);
+	$dpexe= odbc_result($curdap1,2);
+	//echo "dp".$dpcod."exe".$dpexe;
+	//DAPP
+	$reqdap='select dapcod, dapexe from dpetrd where dpexe = '.$dpexe.' and dpcod='.$dpcod.' and  artcod='.$codart;
+	$curdap= odbc_exec($cnx,$reqdap );
+	$dapcod= odbc_result($curdap,1);
+	$dapexe= odbc_result($curdap,2);
+	
+	?>
+	<input type="hidden" name="art<?php echo $nart;?>" value="<?php echo $codart;?>"/>
+	<input type="hidden" name="nbart" value="<?php echo $nart;?>"/>
+	<tr><td align="center"><?php echo $seqart;?></td><td><?php echo $dapcod;?></td><td><?php echo $dapexe;?></td>
+	<td><?php echo $codart;?></td><td><table>
+	<?php for($i=1;$i<=$nbct;$i++)
+	{
+	echo '<tr><td>'.$const[$i][1].' : '.$const[$i][2].'</td></tr>';
+	}
+	?>
+	</table>
+	</td>
+	<td><?php echo $artlib;?></td><td><?php echo $ud.'-'.$tail;?></td>
+	<td align="right"><?php echo number_format($qteart,0,',','.');?></td>
+	<td><input type="text" name="qtrec<?php echo $nart;?>" value="<?php echo number_format($qterec,0,',','.');?>" size="5" align="right" disabled="disabled"/></td>
+	<td><input type="text" name="qtanom<?php echo $nart;?>2" value="<?php echo number_format($qteanom,0,',','.');?>" size="5" align="right" disabled="disabled"/></td>
+	<td align="right">&nbsp;<?php if($typanom==NULL)
+	{
+	echo' ';
+	}
+	if($typanom=='A')
+	{
+	echo'Avari';
+	}
+	if($typanom=='M')
+	{
+	echo'Manquant';
+	}
+	if($typanom=='N')
+	{
+	echo'Non conforme';
+	}
+	?>
+	</select>	</td>
+	<td  align="right"><?php echo number_format($puhtdevise,3,',','.');?></td>
+	<td  align="right"><?php echo number_format($puht,3,',','.');?></td>
+	</tr>
+	<?php } ?>
+	</table>
+	</fieldset></td></tr>
+	</table></td></td>
+	<tr><td align="center"><table><tr>
+	  <td><input type="submit" name="Valider" value="Valider"/></td>
+	  <td><input type="button" name="retour" value="Retour" onClick="Javascript:JSRetour();"/></td>
+	</tr>
+	</table></td></tr>
+</table>
+</td></tr></table>
+</form>
+<table align="center"><tr><td align="center"><img src="../images/bas.gif" width="800" height="4"></td></tr></table>
+</body>
+

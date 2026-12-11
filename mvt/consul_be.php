@@ -1,0 +1,375 @@
+<?php
+include("../connect.php");
+require("../menu1.php");
+require("../verif1.php");
+require("../timer.php");
+
+$exeacc=date("Y");
+$dateacc =date("d/m/Y");
+$dateacc1 =date("Ymd");
+$exebc=date("Y");
+$code=$_REQUEST['code'];
+$exebe=$_REQUEST['exebe'];
+
+$reqbee="select * from bee where becod=".$code." and beexe=".$exebe;
+$curbee= odbc_exec($cnx,$reqbee);
+$becod=odbc_result($curbee,1);
+$beexe=odbc_result($curbee,2);
+$bccod=odbc_result($curbee,3);
+$bcexe=odbc_result($curbee,4);
+$beetat=odbc_result($curbee,5);
+$bedate1=odbc_result($curbee,6);
+$bedate=substr(odbc_result($curbee,6),6,2).'/'.substr(odbc_result($curbee,6),4,2).'/'.substr(odbc_result($curbee,6),0,4);
+$bedaterec=substr(odbc_result($curbee,7),6,2).'/'.substr(odbc_result($curbee,7),4,2).'/'.substr(odbc_result($curbee,7),0,4);
+$typachat=odbc_result($curbee,9);
+$ftr=odbc_result($curbee,10);
+$fdivers=odbc_result($curbee,11);
+$totfrais=odbc_result($curbee,12);
+$numbl=odbc_result($curbee,13);
+$datebl=substr(odbc_result($curbee,14),6,2).'/'.substr(odbc_result($curbee,14),4,2).'/'.substr(odbc_result($curbee,14),0,4);
+$numfact=odbc_result($curbee,15);
+$datefact=substr(odbc_result($curbee,16),6,2).'/'.substr(odbc_result($curbee,16),4,2).'/'.substr(odbc_result($curbee,16),0,4);
+$opecod=odbc_result($curbee,17);
+$opeexe=odbc_result($curbee,18);
+$mag=odbc_result($curbee,19);
+$joucod=odbc_result($curbee,20);
+$jouexe=odbc_result($curbee,21);
+
+// le bon de commande
+$reqbc="select * from bce where bccod=".$bccod." and bcexe=".$bcexe;
+$curbc=odbc_exec($cnx,$reqbc);
+$frscod= odbc_result($curbc,9);
+
+?>
+<head>
+<title>Consul be</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- -----  la feuille de style  ------ -->
+<link href="../css/mm_style.css" rel="stylesheet" type="text/css"></head>
+<script language="JavaScript" type="text/JavaScript">
+function JSAnnuler() { 
+window.location = 'consul_be.php';
+}
+
+function JSRetour() { 
+window.location='gen_be.php';
+}
+</script>
+</head>
+
+<body background="../images/sigle.gif">
+
+<form name="frm" action="" method="post">
+<table align="center" width="100%">
+	<tr><td> <div align="center" class="Titre_bleu">Consultation d'une entr&eacute;e Locale</div></td></tr>
+</table>
+<br>
+<table width="90%" align="center"><tr><td width="100%">
+<fieldset><legend>Bon de commande :</legend>
+<table width="100%">	
+<tr>
+<td width="22%"><span class="Libelle"> Num BC: </span></td>
+<td width="20%">
+<input type="text" name="codebc" value="<?php echo $bccod;?>" size="10" disabled="disabled"/></td><td width="5%"></td>
+<td colspan="2"><span class="Libelle">Exercice BC :</span></td>
+<td width="26%">
+<select name="exebc" disabled="disabled">
+<option value="<?php echo $bcexe;?>" selected="selected"><?php echo $bcexe;?></option>
+</select></td>
+</tr>
+</table>
+</fieldset></td></tr></table>
+<br>
+<table width="90%" align="center"><tr><td width="100%">
+<fieldset><legend>Bon d'entr&eacute;e :</legend>
+<table width="100%">
+<tr>
+<td width="20%" align="left"><span class="Libelle"> Num&eacute;ro BE: </span></td>
+<td width="13%" align="left">
+<input type="text" name="numbe1" value="<?php echo $becod;?>" size="10" disabled="disabled"/>
+<td width="2%">&nbsp;</td>
+<td width="13%" align="left"><span class="Libelle"> Exercice:</span></td>
+<td width="18%" align="left"><input type="text" name="beexe" value="<?php echo $beexe;?>" disabled="disabled"  size="10"/></td>
+<td width="13%" align="left"><span class="Libelle">Date de r&eacute;ception  :</span></td>
+<td width="21%" align="left"><input type="text" name="d" disabled="disabled" value="<?php echo $bedaterec;?>" size="9"/>
+<a href="#" onClick=" window.open('../calandre/pop.php?frm=frm&ch=d','calendrier','width=350,height=160,scrollbars=0').focus();"></a> </td>
+</tr>
+<tr>
+<td align="left"><span class="Libelle">Date de cr&eacute;ation: </span></td>
+<td align="left"><input type="text" name="datbe" value="<?php echo $bedate;?>"  size="10" disabled="disabled"/></td>
+<td>&nbsp;</td>
+<td align="left"><span class="Libelle">Journal :</span></td>
+<td align="left"><select name="jou" disabled="disabled"/>
+<option value="<?php echo $codj;?>" selected="selected"><?php echo $joucod;?> </option>
+</select>		</td>
+<td align="left"><span class="Libelle"> Fournisseur: </span></td>
+<td align="left"><select name="frs" disabled="disabled">
+<?php $reqfrs1="select frsnom from frs where frscod =".$frscod;
+//echo $reqfrs1;
+$curfrs1= odbc_exec($cnx,$reqfrs1);
+$nomfr= substr(trim(odbc_result($curfrs1,1)),0,20);
+echo '<option value="'.$frscod.'" select="selected">'.$frscod.' - '.$nomfr.'</option>';
+?>
+</select></td>
+<input type="hidden" name="frscod" value="<?php echo frscod;?>"/>
+</tr>
+<tr>
+<td align="left"><span class="Libelle">Num&eacute;ro Bon de livraison:</span></td>
+<td align="left"><input type="text" name="numbl" value="<?php echo $numbl;?>" disabled="disabled" size="10"/></td>
+<td>&nbsp;</td>
+<td align="left"><span class="Libelle">Date BL:</span></td>
+<td align="left"><input type="text" name="datebl" value="<?php echo $datebl;?>" disabled="disabled" size="10" /></td>
+<td align="left"><span class="Libelle">Magasin: </span></td>
+<td align="left"><select name="mag" disabled="disabled">
+<option value="<?php echo $mag;?>" selected="selected"><?php echo $mag;?></option>
+</select></td>
+</tr>
+<tr>
+<td align="left"><span class="Libelle">Num&eacute;ro Facture:</span></td>
+<td align="left"><input type="text" name="numfact" value="<?php echo $numfact;?>" disabled="disabled" size="10" /></td>
+<td>&nbsp;</td>
+<td align="left"><span class="Libelle">Date Facture:</span></td>
+<td align="left"><input type="text" name="datefact" value="<?php echo $datefact;?>" disabled="disabled" size="10" /></td>
+<td align="left">&nbsp;</td>
+<td align="left">&nbsp;</td>
+</tr>
+</table>
+</fieldset></td></tr></table>
+<br>
+<table align="center" width="95%">
+<?php 
+///////////////////////////////////////////////////////////////////////////
+//                Decoupage en page    !!
+//////////////////////////////////////////////////////////////////////////
+$reqpage='select count(*) from bed where beexe = '.$beexe.' and becod='.$becod;
+$curpage= odbc_exec($cnx,$reqpage);
+$nbar=odbc_result($curpage,1);
+$totpage= $nbar - ($nbar%10) + 1;
+//echo $nbar;
+//echo $totpage;
+//$nbpage = 1;
+for ($cpt=1; $cpt<= $totpage; $cpt++)
+{ // pour la page //
+//echo '<strong>Page N&deg; '.$cpt.'</strong>';
+?>	
+<tr><td width="100%">
+	<fieldset><legend>D&eacute;tail B.E: </legend>
+
+<table align="center" width="100%" border="1" cellpadding="0" cellspacing="0">
+<tr align="center">
+	<td width="3%" rowspan="2" align="center"><span class="Libelle"> N&deg;</span></td>
+	<td width="3%" rowspan="2" align="center"><span class="Libelle"> N&deg; DApp</span></td>
+	<td width="3%" rowspan="2" align="center"><span class="Libelle"> Exe DApp</span></td>
+	<td width="6%" rowspan="2" align="center"><span class="Libelle">Code</span></td>
+	<td width="14%" rowspan="2" align="center"><span class="Libelle">R&eacute;f&eacute;rence</span></td>
+	<td width="25%" rowspan="2"><span class="Libelle">D&eacute;singation</span></td>
+	<td width="5%" rowspan="2" align="center"><span class="Libelle">U.D</span></td>
+	<td width="5%" rowspan="2" align="center"><span class="Libelle">Qte comm </span></td>
+	<td width="5%" rowspan="2" align="center"><span class="Libelle">Qte d&eacute;ja� re&ccedil;ue</span></td>
+	<td width="5%" rowspan="2" align="center"><span class="Libelle">Qte re&ccedil;ue </span></td>
+	<td width="5%" rowspan="2" align="center"><span class="Libelle">Qte Sur Plus </span></td>
+	<td width="5%" rowspan="2" align="center"><span class="Libelle">Qte anomalie </span></td>
+	<td width="5%" rowspan="2" align="center"><span class="Libelle">Type anomalie </span></td>
+	<td colspan="3" align="center"><span class="Libelle">Prix Unitaires</span></td>
+	<td width="5%" rowspan="2" align="center"><span class="Libelle">Taux remise</span></td>
+	<td rowspan="2" align="center"><span class="Libelle">Prix Total</span></td>
+</tr>
+<tr>
+	<td width="5%" align="center"><span class="Libelle">P.U.H.T</span></td>
+	<td width="2%" align="center"><span class="Libelle">Fodec</span></td>
+	<td width="3%" align="center"><span class="Libelle">Taux TVA</span></td>
+</tr>
+<?php $const=array();
+$inf=($cpt-1)*10;
+$sup=$cpt*10;
+//$reqart='select * from bed where beexe = '.$beexe.' and becod='.$becod.' and beseq >='.$inf.' and beseq <'.$sup.' order by beseq';
+$reqart='select * from bed where beexe = '.$beexe.' and becod='.$becod;
+$curart= odbc_exec($cnx,$reqart );
+$nart=0;
+$prixtot1=0;
+
+while (odbc_fetch_row($curart))
+{
+	$codart=odbc_result($curart,4);
+	$seqart=odbc_result($curart,3);
+	$qterec1=odbc_result($curart,5);
+	$qtesp=odbc_result($curart,6);
+	$qteanom1=odbc_result($curart,7);
+	$typanom=odbc_result($curart,8);
+	//echo "qte".$qterec;
+	// les info du BC ::
+	$reqartbc='select * from bcd where bcexe = '.$bcexe.' and bccod='.$bccod.' and artcod='.$codart;
+	$curartbc= odbc_exec($cnx,$reqartbc);
+	$udart=odbc_result($curartbc,6);
+	$puht=odbc_result($curartbc,7);
+	$tva=odbc_result($curartbc,8);
+	$remise=odbc_result($curartbc,10);
+	$fodec=odbc_result($curartbc,12);
+	$dl=odbc_result($curartbc,9);
+	$qteart=odbc_result($curartbc,5);
+	$prixtot=($puht*(1+($fodec/100)))*$qterec1;
+//
+	$nart=$nart+1; 
+	$reqlib="select * from art where artcod =".$codart;
+	$curlib= odbc_exec($cnx,$reqlib );
+	$row_Recordsetlib = odbc_fetch_row($curlib);
+	if ( $row_Recordsetlib != null ) 
+	{
+		$artlib = substr(trim(odbc_result($curlib,24)),0,25);
+	}
+	$requd="select * from udist where udcod =".$udart;
+	//echo 'req'.$requd;
+	$curud= odbc_exec($cnx,$requd );
+	$row_Recordsetud = odbc_fetch_row($curud);
+	if ( $row_Recordsetud != null ) 
+	{
+		$ud = odbc_result($curud,2);
+		$tail = odbc_result($curud,4);
+	}
+	// constructeur  /  fabriquant
+	//Constructeur
+	$ct=1;
+	$reqconst="select const.constcod, const.constnom, refart.ref from const, refart where consttyp='v' and const.constcod= refart.constcod and refart.artcod=".$codart." and refart.etatcod=1";
+	
+	$curconst= odbc_exec($cnx,$reqconst );
+	$row_Recordsetconst = odbc_fetch_row($curconst);
+	if ( $row_Recordsetconst != null ) 
+	{
+		$const[$ct][1] = odbc_result($curconst,2);
+		$const[$ct][2] = odbc_result($curconst,3);
+		$ct=$ct+1;
+		//$tail = odbc_result($curud,4);
+	}
+	//Fabriquant
+	$reqconst1="select const.constcod, const.constnom, refart.ref from const, refart where consttyp='p' and const.constcod= refart.constcod and refart.artcod=".$codart." and refart.etatcod=1";
+	//
+	$curconst1= odbc_exec($cnx,$reqconst1);
+	
+	while(odbc_fetch_row($curconst1))     
+	{
+		$const[$ct][1] =odbc_result($curconst1,2);
+		$const[$ct][2] =odbc_result($curconst1,3);
+		$ct++;
+	}
+
+
+	$nbct=$ct-1;
+	//le cumul des qte d&eacute;jà r&eacute;&ccedil;ue
+	// la quantit&eacute; d&eacute;jas recue !!
+	$reqbe="select becod, beexe from bee where bcexe = ".$bcexe." and bccod=".$bccod." and BEDATE <'".$bedate1."'";
+	$curbe=odbc_exec($cnx,$reqbe);
+	//echo $reqbe;
+	$qterec=0;
+	$qteanom=0;
+	while (odbc_fetch_row($curbe))
+	{
+		$becod=odbc_result($curbe,1);
+		$beexe=odbc_result($curbe,2);
+		$reqrec='select sum(BEQTE) from bed where beexe = '.$beexe.' and becod='.$becod.' and artcod='.$codart;
+		//echo '         '.$reqrec;
+		$currec= odbc_exec($cnx,$reqrec );
+		$qterec= $qterec + odbc_result($currec,1);
+		//echo 'qte   '.$qterec;
+		// il faut compter encore les quantit&eacute; anomalie
+		$reqanom='select sum(BEQTANOM) from bed where beexe = '.$beexe.' and becod='.$becod.' and artcod='.$codart;
+		$curanom= odbc_exec($cnx,$reqanom);
+		$qteanom= $qteanom + odbc_result($curanom,1);
+		//echo 'anomalie'.$reqanom.' qte '.$qteanom; 
+	}
+	$qteartrec = $qterec + $qteanom;
+	//echo 'cc'.$nbct;
+	
+	// la selection des DAPP par article :
+	$reqdap1='select dpcod, dpexe from bce where bcexe = '.$bcexe.' and bccod='.$bccod;
+	$curdap1= odbc_exec($cnx,$reqdap1 );
+	$dpcod= odbc_result($curdap1,1);
+	$dpexe= odbc_result($curdap1,2);
+	//echo "dp".$dpcod."exe".$dpexe;
+	//DAPP
+	$reqdap='select dapcod, dapexe from dpd where dpexe = '.$dpexe.' and dpcod='.$dpcod.' and  artcod='.$codart;
+	$curdap= odbc_exec($cnx,$reqdap );
+	$dapcod= odbc_result($curdap,1);
+	$dapexe= odbc_result($curdap,2);
+	?>
+	<input type="hidden" name="art<?php echo $nart;?>" value="<?php echo $codart;?>"/>
+	<input type="hidden" name="nbart" value="<?php echo $nart;?>"/>
+	<tr>
+		<td align="center"><?php echo $seqart;?></td>
+		<td><?php echo $dapcod;?></td>
+		<td><?php echo $dapexe;?></td>
+		<td><?php echo $codart;?></td>
+		<td><table>
+		<?php for($i=1;$i<=$nbct;$i++)
+		{
+		echo '<tr><td>'.$const[$i][1].' : '.$const[$i][2].'</td></tr>';
+		}
+		?>
+		</table></td>
+		<td><?php echo $artlib;?></td><td align="center"><?php echo $ud.'-'.$tail;?></td>
+		<td align="right"><?php echo number_format($qteart,0,',','.');?></td>
+		<td align="right"><?php echo $qteartrec;?></td>
+		<td><input type="text" name="qtrec<?php echo $nart;?>" value="<?php echo number_format($qterec1,2,',','.');?>" size="5" align="right" disabled="disabled"/></td>
+		<td><input type="text" name="qtsp<?php echo $nart;?>" value="<?php echo number_format($qtesp,0,',','.');?>" size="5" align="right" disabled="disabled"/></td>
+		<td><input type="text" name="qtanom<?php echo $nart;?>" value="<?php echo number_format($qteanom1,0,',','.');?>" size="5" align="right" disabled="disabled" /></td>
+		<td align="right"><select name="typanom<?php echo $nart;?>" disabled="disabled">
+	<?php switch ($typanom) 
+	{ 
+	case '': 
+	echo '<option value=""></option>';
+	break; 
+	case 'A': 
+	echo '<option value="A">Avari</option>';
+	break; 
+	case 'M': 
+	echo '<option value="M">Manquant</option>';
+	break; 
+	case 'N': 
+	echo '<option value="N">Non conforme</option>';
+	break; 
+	case 'S': 
+	echo '<option value="S">Sur plus</option>';
+	break; 
+	}
+	/*if ($typanom=='')
+	echo '<option value=""></option>';
+	else if($typanom=='A')
+	echo '<option value="A">Avari</option>';
+	else if ($typanom=='M')
+	echo '<option value="M">Manquant</option>';
+	else if ($typanom=='N')
+	echo '<option value="M">Non conforme</option>';
+	else if ($typanom=='S')
+	echo '<option value="S">Sur plus</option>';*/
+	?>
+	</select>	</td>
+	<td align="right"><?php echo number_format($puht,3,',','.');?></td>
+	<td align="right"><?php echo $fodec;?></td>
+	<td align="right"><?php echo $tva;?>%</td>
+	<td align="right"><?php echo $remise;?> %</td>
+	<td align="right"><?php echo number_format($prixtot,3,',','.');?></td>
+	</tr>
+	<?php $prixtot1=$prixtot1+$prixtot;
+	
+}
+?>
+	<tr>
+	  <td colspan="5"><strong>Valeur totale du Bon d'entr&eacute;e : </strong></td>
+	  <td colspan="13" align="right"><strong><?php echo number_format($prixtot1,3,',','.');?> DT</strong></td></tr>
+	</table>
+	</fieldset></td></tr>
+<?php } ?>
+	</table>
+	</td></td>
+	<tr><td align="center">
+<table align="center">
+<tr>
+<td rowspan="2"><input type="button" name="retour" value="Retour" onClick="Javascript:JSRetour();"/></td><td><div align="center"><a href="edite_be.php?code=<?php echo $code;?>&exebe=<?php echo $exebe;?>" target="_blank">Imprimer</a></div></td>
+<td><div align="center"><a href="edite_be.php?code=<?php echo $code;?>&exebe=<?php echo $exebe;?>" target="_blank"><img src="../images/imprimante.gif" alt="Imprim&eacute;" height="15"/></a></div></td></tr>
+</table>
+</td></tr>
+</table>
+</td></tr></table>
+</form>
+<br>
+<table align="center"><tr><td align="center"><img src="../images/bas.gif" width="800" height="4"></td></tr></table>
+</body>

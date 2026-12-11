@@ -1,0 +1,182 @@
+/***** mm_style CSS *****/
+/*pour le tableau comparatif*/
+.Sortie{
+	font-size: 12px;
+	font-family: Arial, Helvetica, sans-serif;
+	color:#FFF;
+	background:#FA3D3D;
+}
+
+.Entree{
+	font-size: 12px;
+	font-family: Arial, Helvetica, sans-serif;
+	color:#000;
+	background:#7AED58;
+}
+
+.Retour{
+	font-size: 12px;
+	font-family: Arial, Helvetica, sans-serif;
+	color:#000;
+	background:#EBDB12;
+}
+
+
+
+.TC_10{
+	font-size: 10px;
+	font-family: Verdana,Arial, Helvetica, sans-serif;
+}
+/*****************************/
+.Titre_bleu_imp{
+	font-size: 36px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color: #000066;
+}
+
+.Titre_bleu{
+	font-size: 18px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color: #000066;
+}
+
+.legende_bleu{
+	font-size: 16px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color: #000066;
+}
+.Bleu_22_b {
+	font-size: 22px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color: #000066;
+}
+.Titre_tab{
+	font-size: 12px;
+	font-family: Arial, Helvetica, sans-serif;
+	color: #000066;
+}
+
+.Titre_tab1{
+	font-size: 18px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color: #000066;
+}
+.Titre_violet{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	font-weight: bold;
+	color: #990066;
+}
+.Libelle{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #2F1C68;
+}
+
+.msg{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color:#14D60A;
+}
+
+.fix_data{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #8080FF;
+}
+.rouge{
+	font-size: 12px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color: #FF0000;
+}
+.rouge2{
+	font-size: 20px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color: #FF0000;
+}
+.Libelle_violet {
+	font-size: 12px;
+	font-family: Arial, Helvetica, sans-serif;
+	color: #CC00CC;
+}
+.noir_14 {
+	color: #000000;
+	font-size: 14px;
+}
+.noir_16 {
+	color: #000000;
+	font-size: 16px;
+}
+.noir_14_a {
+	color: #000000;
+	font-size: 14px;
+	font-family: Arial;
+}
+.noir_16_a {
+	color: #000000;
+	font-size: 16px;
+	font-family: Arial;
+}
+.noir_18_a {
+	color: #000000;
+	font-size: 18px;
+	font-family: Arial;
+}
+.noir_20 {
+	color: #000000;
+	font-size: 20px;
+}
+.noir_16_b {
+	color: #000000;
+	font-size: 16px;
+	font-weight: bold;
+}
+.noir_16_b_1 {
+	color: #000000;
+	font-size: 16px;
+	font-weight: bold;
+	font-family: Arial;
+}
+.noir_14_b_1 {
+	color: #000000;
+	font-size: 14px;
+	font-weight: bold;
+	font-family: Arial;
+}
+.noir_12_b {
+	color: #000000;
+	font-size: 12px;
+	font-weight: bold;
+	font-family: Arial;
+}
+.noir_10_b {
+	color: #000000;
+	font-size: 10px;
+	font-weight: bold;
+	font-family: Arial;
+}
+
+body{
+	background-color: #F4F7F7;
+}
+.saut_a
+  {
+   /* saut de ligne apres le bloc*/
+   page-break-after : always;
+}
+.saut_b
+  {
+  /* saut de ligne avant le bloc*/
+   page-break-before : always;
+}
+image{
+border:none;
+}
+

@@ -1,0 +1,432 @@
+body {
+    SCROLLBAR-FACE-COLOR: #7C8188; 
+	SCROLLBAR-HIGHLIGHT-COLOR: #797979;
+	SCROLLBAR-SHADOW-COLOR: #b5b5b5; 
+	SCROLLBAR-3DLIGHT-COLOR: #d7d7d7;
+	SCROLLBAR-ARROW-COLOR: #ffffff; 
+	SCROLLBAR-TRACK-COLOR: #a2a2a2; 
+	SCROLLBAR-DARKSHADOW-COLOR: #797979;
+}
+
+/* CSS Document */
+input{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #d7d7d7;
+	font-size: 11px;
+	color : #ffffff;
+	background -image: url("images/bg_input.gif"/*tpa=http://www.medianet.com.tn/images/gif/bg_input.gif*/);
+	
+}
+textarea{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #d7d7d7;
+	font-size: 11px;
+	color : #ffffff;
+	background -image: url("images/bg_textarea.gif"/*tpa=http://www.medianet.com.tn/images/gif/bg_textarea.gif*/);
+	
+}
+select{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #6A6D73;
+	font-size: 11px;
+	color : #6A6D73;
+	background-color:#7c8188;		 
+}
+input.input {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #6A6D73;
+	font-size: 11px;
+	color : #6A6D73;
+	background -image: url("images/bg_input.gif"/*tpa=http://www.medianet.com.tn/images/gif/bg_input.gif*/);
+	
+}
+input.input2 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #CFCFCF;
+	font-size: 11px;
+	color : #6A6D73;
+	background -image: url("images/bg_input.gif"/*tpa=http://www.medianet.com.tn/images/gif/bg_input.gif*/);
+}
+
+/* CSS txt */
+.txtpage{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: normal;
+	color: #FFFFFF;
+	text-decoration : none;
+			
+	}
+
+.txtpage2{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: normal;
+	color: #99ffff;
+	text-decoration : none;
+	
+}
+
+.txtpage3{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: normal;
+	color: #7ef3ff;
+	text-decoration : none;
+	
+}
+
+.txt1{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: normal;
+	color:#c5ff04;
+	text-decoration : none;
+}
+.txt2{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: normal;
+	color:#33CC33;
+	text-decoration :none;
+}
+
+.txt5{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: normal;
+	color:#FFCC00;
+	text-decoration :none;
+}
+
+.txt6{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: normal;
+	color:#ffffff;
+	text-decoration :none;
+}
+
+.txtpage_ar{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: normal;
+	color: #343434;
+	text-decoration : none;
+	
+}
+
+.txinfo{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: normal;
+	color: #797677;
+	text-decoration : none;
+	
+}
+
+.txinfo2{
+	font-family: Verdana;
+	font-size: 9px;
+	font-weight: normal;
+	color: #ffffff;
+	text-decoration : none;
+	
+}
+
+.txinfomoins{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: normal;
+	color:#555555;
+	text-decoration : blink;
+	
+}
+
+/* CSS navigation menu principal */
+a.nav:link{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color : #336699;
+
+	
+}
+a.nav:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 12px;
+	color : #336699;
+	
+}
+a.nav:hover{
+		font-family: arial;
+	font-size: 12px;
+		text-decoration : none;
+	color : #FF9900;
+}
+
+/* CSS navigation menu plan */
+a.nav1:link{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color : #ffffff;
+
+	
+}
+a.nav1:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 12px;
+	color : #ffffff;
+	
+}
+a.nav1:hover{
+		font-family: arial;
+	font-size: 12px;
+		text-decoration : none;
+	color : #FF9900;
+}
+
+/* CSS navigation page références */
+a.navref:link{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color:#006699;
+	text-decoration : none;
+	
+
+	
+}
+a.navref:visited{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color: #006699;
+	text-decoration : none;
+	
+	
+}
+a.navref:hover{
+		font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color:#FFCC00;
+	text-decoration : none;
+	
+
+}
+
+a.nav2:link{
+	font-family: arial;
+	font-size: 11px;
+	text-decoration : none;
+	color : #8A8D94;
+	background-color: #FFFFFF;
+
+	
+}
+a.nav2:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 11px;
+	color : #8A8D94;
+	background-color: #FFFFFF;
+	
+}
+
+a.nav2:hover{
+	font-family: arial;
+	font-size: 11px;
+	text-decoration : none;
+	color : #FF7800;
+	background-color: #FFFFFF;
+
+}
+/*     --------     */
+a.nav3:hover{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color : #ffffff;
+}
+
+a.nav3:link{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color : #ffffff;
+}
+a.nav3:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 12px;
+	color : #ffffff;	
+}
+
+/*     --------     */
+a.nav1:link{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color : #ffffff;
+
+	
+}
+a.nav1:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 12px;
+	color : #ffffff;
+	
+}
+a.nav1:hover{
+		font-family: arial;
+	font-size: 12px;
+		text-decoration : none;
+	color : #FFcc00;
+}
+/* CSS navigation menu principal */
+a.nav6:link{
+	font-family: arial;
+	font-size: 10px;
+	text-decoration : none;
+	color:#666666;
+
+	
+}
+a.nav6:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 10px;
+	color:#666666;
+	
+}
+a.nav6:hover{
+		font-family: arial;
+	font-size: 10px;
+		text-decoration : none;
+	color:#FFCC00;
+}
+/*  -------------   */
+a.navmail:link{
+	font-family: arial;
+	font-size: 11px;
+	text-decoration : none;
+	color : #999999;
+
+	
+}
+a.navmail:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 11px;
+	color : #999999;
+	
+}
+a.navmail:hover{
+		font-family: arial;
+	font-size: 11px;
+		text-decoration : none;
+	color : #cccccc;
+}
+
+/* CSS navigation page références */
+a.navref_2:link{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color: #0a4b7e;
+	text-decoration : none;
+	
+
+	
+}
+a.navref_2:visited{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color: #0a4b7e;
+	text-decoration : none;
+	
+	
+}
+a.navref_2:hover{
+		font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color: #FFFFFF;
+	text-decoration : none;
+	
+
+}
+<style type="text/css">
+#dplIframeDiv {
+ position:relative;
+ visibility:visible;
+}
+#bspDiv   {
+ position:absolute;
+ top:0px;
+ left:0px;
+ width:100px;
+ height:22px;
+ border:none;
+}
+#calendar {
+ position:absolute;
+ top:0px;
+ left:0px;
+ width:auto;
+ height:auto;
+ visibility:hidden;
+ layer-background-color:#7c7c7c;
+ background-color:#7c7c7c;
+ border-style:solid;
+ border-width:2px;
+ border-color:#7c7c7c;
+}
+td.dayTd {
+ font-size:10px;
+ font-family:helvetica,arial,sans-serif;
+ font-weight:normal;
+ color:#000000;
+ text-decoration:none;
+ background-color:#ffffff;
+}
+.norm, .dayName, .scf, .sun{
+ font-size:12px;
+ font-family:helvetica,arial,sans-serif;
+ font-weight:normal;
+ color:#000000;
+ text-decoration:none;
+}
+.norm {
+ font-size:12px;
+ font-weight:bold;
+ color:#FF9900;
+}
+.dayName {
+ font-weight:bold;
+ background-color:#c8c8c8;
+}
+.sun {
+ background-color:#c8c8c8;
+}
+.scf {
+ font-weight:bold;
+ color:#003366;
+}
+.border {
+ border-style:solid;
+ border-width:2px;
+ border-color:#7c7c7c;
+}
+.mf {
+ font-size:10px;
+ font-family:helvetica,arial,sans-serif;
+ font-weight:normal
+}
+</style>

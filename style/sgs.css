@@ -1,0 +1,441 @@
+body {
+    SCROLLBAR-FACE-COLOR: #336699; 
+	SCROLLBAR-HIGHLIGHT-COLOR: #ffffff;
+	SCROLLBAR-SHADOW-COLOR: #ffffff; 
+	SCROLLBAR-3DLIGHT-COLOR: #ffffff;
+	SCROLLBAR-ARROW-COLOR: #ffffff; 
+	SCROLLBAR-TRACK-COLOR: #ffffff; 
+	SCROLLBAR-DARKSHADOW-COLOR: #ffffff;
+}
+
+/* CSS Document */
+input{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #d7d7d7;
+	font-size: 11px;
+	color : #ffffff;
+	background -image: url("images/bg_input.gif"/*tpa=http://www.medianet.com.tn/images/gif/bg_input.gif*/);
+	
+}
+textarea
+	{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #6A6D73;
+	font-size: 11px;
+	color : #333333;	
+	}
+select{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #6A6D73;
+	font-size: 11px;
+	color : #333333;
+	background-color:#ffffff;		 
+}
+input.input {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #6A6D73;
+	font-size: 11px;
+	color : #6A6D73;
+	background -image: url("images/bg_input.gif"/*tpa=http://www.medianet.com.tn/images/gif/bg_input.gif*/);
+	
+}
+input.input2 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	border : 1px solid #CFCFCF;
+	font-size: 11px;
+	color : #6A6D73;
+	background -image: url("images/bg_input.gif"/*tpa=http://www.medianet.com.tn/images/gif/bg_input.gif*/);
+}
+
+/* CSS txt */
+.txtpage{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: normal;
+	color:#FF9900;
+	text-decoration : none;			
+	}
+
+.txtpage2{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: normal;
+	color:#003366;
+	text-decoration : none;
+	
+}
+
+.txtpage3{
+	font-family: Verdana;
+	font-size: 14px;
+	font-weight: normal;
+	color:#006699;
+	text-decoration : none;
+	
+}
+.txtpage_bus{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color:#990000;
+	text-decoration : none;	
+}
+.txtpage_invisible{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color:#ffffff;
+	text-decoration : none;
+	
+}
+.txtpage_gris{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color:#333333;
+	text-decoration : none;	
+}
+.txtpage_gris2{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: bold;
+	color:#CCCCCC;
+	text-decoration : none;	
+}
+.txtpage_rouge{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: normal;
+	color:#990000;
+	text-decoration : none;	
+}
+.txtpage_orange{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: bold;
+	color:#FF9900;
+	text-decoration : none;	
+}
+.txtpage_vert{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: bold;
+	color:#006600;
+	text-decoration : none;	
+}
+.txtpage_bleu{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: bold;
+	color:#003366;
+	text-decoration : none;	
+}
+.txt1{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: normal;
+	color:#993300;
+	text-decoration : none;
+}
+.txt2{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: normal;
+	color:#33CC33;
+	text-decoration :none;
+}
+
+.txt5{
+	font-family: Verdana;
+	font-size: 10px;
+	font-weight: normal;
+	color:#FFCC00;
+	text-decoration :none;
+}
+
+.txt6{
+	font-family:Geneva, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight:bold;
+	color:#ffffff;
+	text-decoration :none;
+}
+
+.txtpage_ar{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: bold;
+	color: #343434;
+	text-decoration : none;
+	
+}
+
+.txinfo{
+	font-family:Geneva, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: normal;
+	color: #003366;
+	text-decoration : none;	
+}
+
+.txinfo2{
+	font-family: Verdana;
+	font-size: 9px;
+	font-weight:normal;
+	color: #666666;
+	text-decoration : none;	
+}
+.txinfo2_a{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight:normal;
+	color: #666666;
+	text-decoration : none;	
+}
+.txinfo3{
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: normal;
+	color:#336699;
+	text-decoration : none;	
+}
+.txinfo4{
+	font-family: Verdana;
+	font-size:12px;
+	font-weight: normal;
+	color:#006600;
+	text-decoration : none;	
+}
+.txinfo5{
+	font-family: Verdana;
+	font-size:10px;
+	font-weight: normal;
+	color:#FF9900;
+	text-decoration : none;	
+}
+
+.txinfo_bleu{
+	font-family: Verdana;
+	font-size:10px;
+	font-weight: normal;
+	color:#003366;
+	text-decoration : none;	
+}
+
+/*  -------------   */
+a.navmail:link{
+	font-family:Verdana;
+	font-size:12px;
+	text-decoration:none;
+	color:#003366;	
+}
+a.navmail:visited{
+	font-family:Verdana;
+	text-decoration:none;
+	font-size:12px;
+	color:#003366;	
+}
+a.navmail:hover{
+	font-family:Verdana;
+	font-size:12px;
+	text-decoration:none;
+	color:#006699;
+}
+
+/*  -------------   */
+a.navmail_rouge:link{
+	font-family: Verdana;
+	font-size: 12px;
+	text-decoration : none;
+	color : #990000;	
+}
+a.navmail_rouge:visited{
+	font-family: Verdana;
+	text-decoration : none;
+	font-size: 12px;
+	color:#CC0000;	
+}
+a.navmail_rouge:hover{
+	font-family: Verdana;
+	font-size:12px;
+	text-decoration:none;
+	color:#990000;
+}
+/*  -------------   */
+a.navmail_bus:link{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color:#FF9900;	
+}
+a.navmail_bus:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 12px;
+	color:#FF9900;	
+}
+a.navmail_bus:hover{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color:#FFCC00;
+}
+/*  -------------   */
+a.navmail_metro:link{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color:#006600;	
+}
+a.navmail_metro:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 12px;
+	color:#006600;	
+}
+a.navmail_metro:hover{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color:#009900;
+}
+/*  -------------   */
+a.navmail_tgm:link{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color:#003366;	
+}
+a.navmail_tgm:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 12px;
+	color:#003366;	
+}
+a.navmail_tgm:hover{
+	font-family: arial;
+	font-size: 12px;
+	text-decoration : none;
+	color:#006699;
+}
+/* ------------------ */
+a.navactualite:link{
+	font-family: arial;
+	font-size: 11px;
+	text-decoration : none;
+	color:#666666;	
+}
+a.navactualite:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 11px;
+	color:#666666;	
+}
+a.navactualite:hover{
+	font-family: arial;
+	font-size: 11px;
+	text-decoration : none;
+	color:#999999;
+}
+/* ------------------ */
+a.navactualite_a:link{
+	font-family: arial;
+	font-size: 14px;
+	text-decoration : none;
+	color:#666666;	
+}
+a.navactualite_a:visited{
+	font-family: arial;
+	text-decoration : none;
+	font-size: 14px;
+	color:#666666;	
+}
+a.navactualite_a:hover{
+	font-family: arial;
+	font-size: 14px;
+	text-decoration : none;
+	color:#999999;
+}
+/* ---------------- */
+<style type="text/css">
+#dplIframeDiv {
+ position:relative;
+ visibility:visible;
+}
+#bspDiv   {
+ position:absolute;
+ top:0px;
+ left:0px;
+ width:100px;
+ height:22px;
+ border:none;
+}
+#calendar {
+ position:absolute;
+ top:0px;
+ left:0px;
+ width:auto;
+ height:auto;
+ visibility:hidden;
+ layer-background-color:#7c7c7c;
+ background-color:#7c7c7c;
+ border-style:solid;
+ border-width:2px;
+ border-color:#7c7c7c;
+}
+td.dayTd {
+ font-size:10px;
+ font-family:helvetica,arial,sans-serif;
+ font-weight:normal;
+ color:#000000;
+ text-decoration:none;
+ background-color:#ffffff;
+}
+.norm, .dayName, .scf, .sun{
+ font-size:12px;
+ font-family:helvetica,arial,sans-serif;
+ font-weight:normal;
+ color:#000000;
+ text-decoration:none;
+}
+.norm {
+ font-size:12px;
+ font-weight:bold;
+ color:#FF9900;
+}
+.dayName {
+ font-weight:bold;
+ background-color:#c8c8c8;
+}
+.sun {
+ background-color:#c8c8c8;
+}
+.scf {
+ font-weight:bold;
+ color:#003366;
+}
+.border {
+ border-style:solid;
+ border-width:2px;
+ border-color:#7c7c7c;
+}
+.mf {
+ font-size:10px;
+ font-family:helvetica,arial,sans-serif;
+ font-weight:normal
+}
+.Style2 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #2F1C68;
+	
+}
+.Style4 {
+	font-size: 18px;
+	font-family: Arial, Helvetica, sans-serif;
+	
+	color: #000066;
+}
+.Style5 {color: #24496F}
+.Style11 {color: #2F1C68}
+</style>

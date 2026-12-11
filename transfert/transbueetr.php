@@ -1,0 +1,238 @@
+	<?php include("../connect.php");
+	//$annee1=date("y");
+	$annee1=11;
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Document sans titre</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+</head>
+
+<body  >
+<table><tr>
+<td>Code</td>
+<td>Etat</td>
+<td>Type</td>
+<td>Groupe</td>
+<td>Sous groupe</td>
+<td>Num</td>
+<td>Designation</td>
+<td>Date cr</td>
+<td>Date mvt</td>
+<td>Ud</td>
+<td>S Alert</td>
+<td>S Securit&eacute;</td>
+<td> DL </td>
+<td> DS </td>
+
+</tr>
+<?php
+$exe=date("Y");
+
+//la dernière fois du transfert est  !!!!
+
+
+$req="select * from bee  where beexe=2010 and becod in (681,682,683,684)and magcod >2 order by becod";
+echo $req;
+$curbee= odbc_exec($cnx,$req);
+while ( odbc_fetch_row($curbee)) 
+{
+	$becod=odbc_result($curbee,1);
+	$beexe=odbc_result($curbee,2);
+	$bccod=odbc_result($curbee,3);
+	$bcexe=odbc_result($curbee,4);
+	
+	//////////////////////////////////////////////
+	$reqbc="select * from bce where bccod=".$bccod." and bcexe =".$bcexe;
+	$curbc= odbc_exec($cnx,$reqbc);
+	$datebc= substr(odbc_result($curbc,6),6,2).substr(odbc_result($curbc,6),4,2).substr(odbc_result($curbc,6),0,3).'.'.substr(odbc_result($curbc,6),3,1);
+	
+
+	$beetat=odbc_result($curbee,5);
+	$bedate1=odbc_result($curbee,6);
+	$jjbu=substr($bedate1,6,2);
+	$mmbu=substr($bedate1,4,2);
+	$aabu=substr($bedate1,0,4);
+	$bedaterec=odbc_result($curbee,7);
+	$bedateval=odbc_result($curbee,8);
+	$typachat=odbc_result($curbee,9);
+	$ftr=odbc_result($curbee,10);
+	$fdivers=odbc_result($curbee,11);
+	$totfrais=odbc_result($curbee,12);
+	$numbl=odbc_result($curbee,13);
+	if ($numbl<10) 
+	{
+	$numbl1='00';
+	$numbl2='0';
+	$numbl3='000'.substr($numbl,0,1);
+	}
+	
+	else if ($numbl<100) 
+	{
+	$numbl1='00';
+	$numbl2='0';
+	$numbl3='00'.substr($numbl,0,2);
+	}
+	
+	else if ($numbl<1000) 
+	{
+	$numbl1='00';
+	$numbl2='0';
+	$numbl3='0'.substr($numbl,0,3);
+	}
+	
+	else if ($numbl<10000) 
+	{
+	$numbl1='00';
+	$numbl2='0';
+	$numbl3=substr($numbl,0,4);
+	}
+	
+	else if ($numbl<100000) 
+	{
+	$numbl1='00';
+	$numbl2=substr($numbl,0,1);
+	$numbl3=substr($numbl,1,4);
+	}
+	
+	else if ($numbl<1000000) 
+	{
+	$numbl1='0'.substr($numbl,0,1);
+	$numbl2=substr($numbl,1,1);
+	$numbl3=substr($numbl,2,4);
+	}
+	
+	else 
+	{
+	$numbl1=substr($numbl,0,2);
+	$numbl2=substr($numbl,2,1);
+	$numbl3=substr($numbl,3,4);
+	}
+	
+	$qtach=$datebc.$numbl1;
+	$datebl=odbc_result($curbee,14);
+	$numfact=odbc_result($curbee,15);
+	$datefact=odbc_result($curbee,16);
+	$opecod=odbc_result($curbee,17);
+	$opeexe=odbc_result($curbee,18);
+	$mag=odbc_result($curbee,19);
+	$joucod=odbc_result($curbee,20);
+	$jouexe=odbc_result($curbee,21);
+	$valtot=odbc_result($curbee,22);
+	
+	//*********************************************************************
+	//                    ligne 0 
+	//*********************************************************************
+	$bccod1=$annee1.$bccod;
+	if($bccod<10) $bccod1='000'.$annee1.$bccod;
+	else if($bccod<100) $bccod1='00'.$annee1.$bccod;
+	else if($bccod<1000) $bccod1='0'.$annee1.$bccod;
+	
+	
+	$reqin="insert into mvtbu values (".$annee1.$becod." , 1 , 0 , 'E' , ".$mag." , 9 , 'BU' , ".$annee1.$becod." , 1 , 0 , 'E' , ".$jjbu." , ".$mmbu." , ".$aabu." , ".$mag.", '01".$bccod1."0',  '' , '' , ".$qtach." , '".$numbl2."' , '".$numbl3."000000', '000000' , '0000000000' , '000000000000000000' , 0 , '0' , '000000')";
+		echo $reqin;
+		$curinsert= odbc_exec($cnx4,$reqin);
+	
+	
+	//*********************************************************************
+	//                    Detail 
+	//*********************************************************************	
+	$reqdet="select * from bed  where beexe=".$beexe." and becod=".$becod;
+	echo $reqdet;
+	$curbedet= odbc_exec($cnx,$reqdet);
+	$i=1;
+	$sommeqte=0;
+	while ( odbc_fetch_row($curbedet)) 
+	{
+		$becod=odbc_result($curbedet,1);
+		$beexe=odbc_result($curbedet,2);
+		$beseq=odbc_result($curbedet,3);
+		$artcod=odbc_result($curbedet,4);
+		$qte=odbc_result($curbedet,5);
+		$qtesp=odbc_result($curbedet,6);
+		$qteanom=odbc_result($curbedet,7);
+		$typanom=odbc_result($curbedet,8);
+		$qtestq=odbc_result($curbedet,9);
+		$puht=odbc_result($curbedet,10);
+		$tva=odbc_result($curbedet,11);
+		$fodec=odbc_result($curbedet,12);
+		$remise=odbc_result($curbedet,13);
+		
+		
+		if ($artcod<10000000) $artcod1='0'.$artcod; 
+		else $artcod1=$artcod;
+		
+		$reqd1="select * from art where artcod=".$artcod;
+		$curd1= odbc_exec($cnx,$reqd1);
+		$artud= odbc_result($curd1,6);
+		
+		$requd="select * from UDIST where udcod=".$artud;
+		$curud= odbc_exec($cnx,$requd);
+		$nud=substr(odbc_result($curud,2),0,1);
+				
+		
+		$reqnb="select count(*) from  refart where artcod=".$artcod." and etatcod=1 and CONSTRUCT=1";
+				$curnb=odbc_exec($cnx,$reqnb);
+				$nbconst=odbc_result($curnb,1);
+				if ($nbconst==1)
+				{
+				
+				$reqcherch="select const.constcod, refart.ref from const, refart where artcod=".$artcod." and const.constcod= refart.constcod and refart.etatcod=1 and consttyp='v'";
+				$curcher=odbc_exec($cnx,$reqcherch);
+				$codconst=odbc_result($curcher,1);
+				$refconst=odbc_result($curcher,2);
+				
+				}
+				else
+				{
+				$reqnb1="select count(*) from  refart where artcod=".$artcod." and etatcod=1 and CONSTRUCT=0";
+				$curnb1=odbc_exec($cnx,$reqnb1);
+				$nbfabri=odbc_result($curnb1,1);
+				
+					if ($nbfabri==1)
+					{
+					
+					$reqcherch1="select const.constcod,  refart.ref from const, refart where artcod=".$artcod." and const.constcod= refart.constcod and refart.etatcod=1 and consttyp='p'";
+					$curcher1=odbc_exec($cnx,$reqcherch1);
+					$codfab=odbc_result($curcher1,1);
+					$reffab=odbc_result($curcher1,2);
+					}
+					
+				}
+				
+				if ($nbconst==1)
+				$refar=substr($refconst,0,9);
+				else if ($nbfabri==1)
+					$refar=substr($reffab,0,9);
+				else $refar='';
+				
+				$somme= $artcod+$qte;
+				if ($qte>0)
+				{
+				$reqindet="insert into mvtbu values (".$annee1.$becod." , 1 , ".$i." , 'E' , ".$mag." , 9 , 'BU' , ".$annee1.$becod." , 1 , ".$i." , 'E' , ".$jjbu." , ".$mmbu." , ".$aabu." , ".$mag.", '".$refar."',  '' , '".$artcod1."' , ".$qte." , '".$nud."' , '', '' , '' , '' , ".$somme." , '' , '')";
+				echo '<br>'.$reqindet;
+				$curinsertdet= odbc_exec($cnx4,$reqindet);
+				$i=$i+1;
+				}
+		
+		$sommeqte=$sommeqte+$qte;
+	}
+	
+	//*********************************************************************
+	//                    ligne 21 
+	//*********************************************************************
+	
+	$reqin21="insert into mvtbu values (".$annee1.$becod." , 1 , 21 , 'E' , ".$mag." , 9 , 'BU' , ".$annee1.$becod." , 1 , 21 , 'E' , ".$jjbu." , ".$mmbu." , ".$aabu." , ".$mag.", '',  '' , '' , ".$sommeqte." , '' , '', '' , '' , '' , 0 , '' , '')";
+		echo '<br>'.$reqin21;
+		$curinsert21= odbc_exec($cnx4,$reqin21);
+	
+}
+	
+?>
+</table><table align="center">
+	<tr><td align="center"><img src="../images/bas.gif" width="800" height="4"></td></tr>
+</table>
+</body>
+</html>
