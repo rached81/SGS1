@@ -43,12 +43,15 @@ function Supprimerfrs(code,exe,frs)
   alert('Suppression annul&eacute;e !');
  }
 }
-function SupprimerArt(code,exe,art)
+function SupprimerArt(code,exe,art,artlib)
 {
  resultat = confirm('Voulez-vous vraiment supprimer cet article de la DP ?');
  if(resultat==1)
  {
-  window.location='supp_dp_art_dam.php?code='+code+'&exedp='+exe+'&art='+art;
+  var url='supp_dp_art_dam.php?code='+code+'&exedp='+exe+'&art='+art;
+  if(artlib!=undefined && artlib!='')
+   url += '&artlib='+artlib;
+  window.location=url;
  }
  else
  {
@@ -136,9 +139,10 @@ if(isset($_POST['ajoutart']))
 			{
 			//echo '1111';
 			// insertion de larticle dans le detail de la DP
-			$artnb="select count(*) from dpdamd where dpexe = ".$exedp." and dpcod=".$code;
+			$artnb="select max(dpseq) from dpdamd where dpexe = ".$exedp." and dpcod=".$code;
 			$curartnb= odbc_exec($cnx,$artnb);
-			$nbsel1 =odbc_result($curartnb,1) + 1;
+			odbc_fetch_row($curartnb);
+			$nbsel1 = (int)odbc_result($curartnb,1) + 1;
 			 
 				$ajoutart="select * from damd where damexe = ".$artchoix[2]." and artlib like '".$artchoix[0]."' and damcod=".$artchoix[1];
 				$curajoutart= odbc_exec($cnx,$ajoutart);
@@ -378,15 +382,14 @@ if ($nbart > 0)
 	$damcod = odbc_result($curart,3);
 	$damexe = odbc_result($curart,4);
 	$artlib = odbc_result($curart,5);
+	$dpseq = (int)odbc_result($curart,7);
 	$artref = odbc_result($curart,9);
 	$qtecom = odbc_result($curart,8);
 	$qtecom1 = (int)($qtecom);
-	$update="update dpdamd set dpseq =".$seq." where dpexe = ".$exedp." and dpcod=".$code." and artlib like'".$artlib."'";
-	//$curupdate= odbc_exec($cnx,$update );
-	
-	
+	$artlib_url = rawurlencode(rtrim($artlib));
+
 	$bgcolor==$back_color2 ? $bgcolor=$back_color : $bgcolor=$back_color2;
-	echo '<tr bgcolor="'.$bgcolor.'" ><td><a href="Javascript:SupprimerArt('.$coddp.','.$exedp.','.$seq.')"><img src="../images/x_1.gif" border="0"></a></td>';
+	echo '<tr bgcolor="'.$bgcolor.'" ><td><a href="Javascript:SupprimerArt('.$coddp.','.$exedp.','.$dpseq.',\''.$artlib_url.'\')"><img src="../images/x_1.gif" border="0"></a></td>';
 	echo '<td>'.$seq.'</td><td>'.$damcod.'</td><td>'.$damexe.'</td><td>';
 	echo $artlib.'</td><td>'.$artref.'</td>';
 	//echo '<input type="hidden" name="codart'.$seq.'" value="'.$artcod.'"/>';
